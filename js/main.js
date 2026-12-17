@@ -4,16 +4,19 @@
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
-      if (prefersReducedMotion) {
-        document.body.classList.add("is-opening");
-        typewriter.textContent = greeting;
-      } else {
+      const loaderLabel = document.querySelector(".loader-percent");
+      const curtain = document.querySelector(".curtain");
+
+      const startOpening = () => {
+        document.body.classList.remove("is-loading");
         window.requestAnimationFrame(() => {
           window.requestAnimationFrame(() => {
             document.body.classList.add("is-opening");
           });
         });
+      };
 
+      const startTypewriter = () => {
         const type = (index = 0) => {
           typewriter.textContent = greeting.slice(0, index);
           if (index < greeting.length) {
@@ -33,6 +36,104 @@
         };
 
         window.setTimeout(() => type(), 1700);
+      };
+
+      // Resolves once every first-viewport asset is ready; reports progress 0-1 per asset.
+      const loadFirstViewport = (onProgress) => {
+        const heroVideo = document.querySelector(".hero-video");
+        const portrait = document.querySelector(".portrait-frame img");
+        const progress = { fonts: 0, portrait: 0, video: 0 };
+        const report = () => {
+          const total = (progress.fonts + progress.portrait + progress.video) / 3;
+          onProgress(total);
+        };
+
+        const fontsReady = (document.fonts?.ready ?? Promise.resolve()).then(
+          () => {
+            progress.fonts = 1;
+            report();
+          },
+        );
+
+        const portraitReady = new Promise((resolve) => {
+          const done = () => {
+            progress.portrait = 1;
+            report();
+            resolve();
+          };
+          if (!portrait) return done();
+          if (portrait.complete && portrait.naturalWidth) return done();
+          portrait.addEventListener("load", done, { once: true });
+          portrait.addEventListener("error", done, { once: true });
+        });
+
+        const videoReady = new Promise((resolve) => {
+          if (!heroVideo) {
+            progress.video = 1;
+            return resolve();
+          }
+          const done = () => {
+            progress.video = 1;
+            report();
+            resolve();
+          };
+          const update = () => {
+            if (heroVideo.readyState >= 3) return done();
+            const { buffered, duration } = heroVideo;
+            if (buffered.length && duration) {
+              progress.video = Math.min(
+                0.98,
+                buffered.end(buffered.length - 1) / Math.min(duration, 6),
+              );
+              report();
+            }
+          };
+          if (heroVideo.readyState >= 3) return done();
+          heroVideo.addEventListener("canplay", done, { once: true });
+          heroVideo.addEventListener("error", done, { once: true });
+          heroVideo.addEventListener("progress", update);
+          heroVideo.addEventListener("loadedmetadata", update);
+        });
+
+        const failsafe = new Promise((resolve) => window.setTimeout(resolve, 25000));
+        return Promise.race([
+          Promise.all([fontsReady, portraitReady, videoReady]),
+          failsafe,
+        ]);
+      };
+
+      if (prefersReducedMotion || !curtain) {
+        document.body.classList.add("is-opening");
+        typewriter.textContent = greeting;
+      } else {
+        document.body.classList.add("is-loading");
+        window.scrollTo(0, 0);
+
+        let shown = 0;
+        let target = 0;
+        const tick = () => {
+          shown += (target - shown) * 0.12;
+          const value = Math.round(shown);
+          document.documentElement.style.setProperty("--loader-progress", shown);
+          if (loaderLabel) loaderLabel.textContent = `${value}%`;
+          if (!document.body.classList.contains("is-opening")) {
+            window.requestAnimationFrame(tick);
+          }
+        };
+        window.requestAnimationFrame(tick);
+
+        const minimumDisplay = new Promise((resolve) =>
+          window.setTimeout(resolve, 900),
+        );
+        loadFirstViewport((fraction) => {
+          target = Math.max(target, fraction * 100);
+        }).then(async () => {
+          target = 100;
+          await minimumDisplay;
+          await new Promise((resolve) => window.setTimeout(resolve, 450));
+          startOpening();
+          startTypewriter();
+        });
       }
 
       const experienceSection = document.querySelector("#experience");
