@@ -131,6 +131,126 @@
         window.requestAnimationFrame(animateRing);
       };
 
+      const recommendationsSection = document.querySelector(
+        "#recommendations",
+      );
+      const recommendationSlides = Array.from(
+        document.querySelectorAll(".recommendation-slide"),
+      );
+      const recommendationIndex = document.querySelector(
+        "#recommendation-index",
+      );
+      const recommendationPrev = document.querySelector(
+        "#recommendation-prev",
+      );
+      const recommendationNext = document.querySelector(
+        "#recommendation-next",
+      );
+
+      if (
+        recommendationsSection &&
+        recommendationSlides.length &&
+        recommendationIndex &&
+        recommendationPrev &&
+        recommendationNext
+      ) {
+        let activeRecommendation = 0;
+        let recommendationTimer = null;
+        let recommendationTransitioning = false;
+
+        recommendationSlides.forEach((slide, index) => {
+          slide.hidden = index !== 0;
+          slide.classList.toggle("is-active", index === 0);
+        });
+
+        const showRecommendation = (nextIndex) => {
+          if (recommendationTransitioning) return;
+          const normalizedIndex =
+            (nextIndex + recommendationSlides.length) %
+            recommendationSlides.length;
+          if (normalizedIndex === activeRecommendation) return;
+
+          recommendationTransitioning = true;
+          const current = recommendationSlides[activeRecommendation];
+          const next = recommendationSlides[normalizedIndex];
+
+          current.classList.remove("is-active");
+          current.hidden = true;
+          next.hidden = false;
+          next.classList.remove("is-active", "is-leaving");
+
+          if (prefersReducedMotion) {
+            next.classList.add("is-active");
+            recommendationTransitioning = false;
+          } else {
+            window.requestAnimationFrame(() => {
+              next.classList.add("is-active");
+              window.setTimeout(() => {
+                recommendationTransitioning = false;
+              }, 560);
+            });
+          }
+
+          activeRecommendation = normalizedIndex;
+          recommendationIndex.textContent = String(
+            activeRecommendation + 1,
+          ).padStart(2, "0");
+        };
+
+        const stopRecommendationTimer = () => {
+          if (recommendationTimer) {
+            window.clearInterval(recommendationTimer);
+            recommendationTimer = null;
+          }
+        };
+
+        const startRecommendationTimer = () => {
+          stopRecommendationTimer();
+          if (!prefersReducedMotion && !document.hidden) {
+            recommendationTimer = window.setInterval(() => {
+              showRecommendation(activeRecommendation + 1);
+            }, 7000);
+          }
+        };
+
+        recommendationPrev.addEventListener("click", () => {
+          showRecommendation(activeRecommendation - 1);
+          startRecommendationTimer();
+        });
+        recommendationNext.addEventListener("click", () => {
+          showRecommendation(activeRecommendation + 1);
+          startRecommendationTimer();
+        });
+
+        if ("IntersectionObserver" in window) {
+          const recommendationsObserver = new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting) {
+                recommendationsSection.classList.add("is-visible");
+                startRecommendationTimer();
+              } else {
+                stopRecommendationTimer();
+              }
+            },
+            { threshold: 0.22 },
+          );
+          recommendationsObserver.observe(recommendationsSection);
+        } else {
+          recommendationsSection.classList.add("is-visible");
+          startRecommendationTimer();
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            stopRecommendationTimer();
+          } else if (
+            recommendationsSection.classList.contains("is-visible")
+          ) {
+            startRecommendationTimer();
+          }
+        });
+      }
+
       const closeDetails = () => {
         if (!isDetailOpen) return;
 

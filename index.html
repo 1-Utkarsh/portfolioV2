@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
       rel="stylesheet"
     />
     <script src="js/head.js"></script>
@@ -344,6 +344,81 @@
           <span>Embedded C</span><span>Firmware</span><span>Robotics</span>
         </div>
       </template>
+    </section>
+
+    <section
+      class="recommendations-section"
+      id="recommendations"
+      aria-labelledby="recommendations-title"
+    >
+      <div class="recommendations-wash" aria-hidden="true"></div>
+      <header class="recommendations-heading">
+        <p class="eyebrow">03 / Recommendations</p>
+        <h2 id="recommendations-title">Words from <em>people I have worked with.</em></h2>
+      </header>
+
+      <div class="recommendation-stage" aria-live="polite">
+        <article class="recommendation-slide is-active" data-recommendation="0">
+          <p class="recommendation-quote">
+            Dependable across Profile Wizard and Rewards work, with strong Go,
+            concurrency, database optimization, and integration instincts.
+          </p>
+          <div class="recommendation-person">
+            <p class="recommendation-name">Vijay Olety</p>
+            <p>Backend &amp; Platform Engineering Leader · UseReady</p>
+            <p>Managed Utkarsh directly at Multipl · November 28, 2026</p>
+          </div>
+        </article>
+
+        <article class="recommendation-slide" data-recommendation="1" hidden>
+          <p class="recommendation-quote">
+            A strong work ethic, quick learning, thoughtful problem-solving,
+            and initiative across Go backend services and distributed data work.
+          </p>
+          <div class="recommendation-person">
+            <p class="recommendation-name">Manu Nagendra Nalla</p>
+            <p>Backend Software Engineer · Go, Kafka &amp; distributed systems · The Kroger Co.</p>
+            <p>Managed Utkarsh directly · March 13, 2023</p>
+          </div>
+        </article>
+
+        <article class="recommendation-slide" data-recommendation="2" hidden>
+          <p class="recommendation-quote">
+            Honesty, sustained effort, and the ability to turn shared ideas into
+            executed work.
+          </p>
+          <div class="recommendation-person">
+            <p class="recommendation-name">Anup Shete</p>
+            <p>Product Manager, Kotak Mahindra · IIM Mumbai '24</p>
+            <p>Studied together · June 6, 2020</p>
+          </div>
+        </article>
+
+        <article class="recommendation-slide" data-recommendation="3" hidden>
+          <p class="recommendation-quote">
+            Energy, inventiveness, and a strong drive to help a team move toward
+            shared goals.
+          </p>
+          <div class="recommendation-person">
+            <p class="recommendation-name">Roshan Deshmukh</p>
+            <p>Data Engineer · GCP, Big Data &amp; scalable cloud solutions · Wells Fargo</p>
+            <p>Worked on the same team · June 6, 2020</p>
+          </div>
+        </article>
+
+      </div>
+
+      <blockquote class="recommendation-quote-mark">
+        “Coming together is a beginning. Keeping together is progress.
+        Working together is success.”
+        <cite>— Henry Ford</cite>
+      </blockquote>
+
+      <nav class="recommendation-controls" aria-label="Recommendation navigation">
+        <button type="button" id="recommendation-prev" aria-label="Previous recommendation">&larr;</button>
+        <p><span id="recommendation-index">01</span> / 04</p>
+        <button type="button" id="recommendation-next" aria-label="Next recommendation">&rarr;</button>
+      </nav>
     </section>
 
     <div class="experience-overlay" id="experience-overlay" aria-hidden="true">
