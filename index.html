@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Google+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script src="js/head.js"></script>
@@ -419,6 +419,137 @@
         <p><span id="recommendation-index">01</span> / 04</p>
         <button type="button" id="recommendation-next" aria-label="Next recommendation">&rarr;</button>
       </nav>
+    </section>
+
+    <section
+      class="beyond-section"
+      id="beyond"
+      aria-labelledby="beyond-title"
+    >
+      <header class="beyond-heading">
+        <p class="eyebrow">04 / Beyond the work</p>
+        <h2 id="beyond-title">Built with <em>curiosity.</em></h2>
+      </header>
+
+      <div class="beyond-grid">
+        <article class="beyond-card beyond-about">
+          <p class="beyond-label">A little about me</p>
+          <p>
+            I'm passionate about turning practical ideas into meaningful,
+            reliable products. My core expertise lies in Backend Engineering,
+            Distributed Systems and Microservices with GoLang as my primary
+            craft. Beyond software, I enjoy exploring the world of hardware,
+            automation, and the engineering principles that bring complex
+            systems to life.
+          </p>
+          <p>
+            When I'm away from the keyboard, you'll most likely find me on the
+            field. I am a fond athlete and sports fuel my competitive spirit,
+            sharpen my discipline, and reinforce the gist of teamwork.
+          </p>
+          <p>
+            I believe in staying curious, building things that matter, and
+            constantly challenging myself to get better — both as an engineer
+            and as an individual.
+          </p>
+        </article>
+
+        <article class="beyond-card beyond-education">
+          <img
+            src="images/viewport-last/graduation.jpg"
+            alt="Graduation"
+            loading="lazy"
+          />
+          <div>
+            <p class="beyond-label">Education</p>
+            <h3>Bachelor of Engineering</h3>
+            <p>Electronics &amp; Telecommunication (AI and ML)</p>
+            <p>University of Pune · 2020 · 9.12 CGPA</p>
+          </div>
+        </article>
+
+        <article class="beyond-card beyond-project">
+          <p class="beyond-label">Vibe project / 01</p>
+          <h3>Intelligent Automated Runway Monitoring &amp; Flagman Assistance</h3>
+          <p>
+            Closed-loop runway sensing and microcontroller automation for faster
+            obstruction detection and more consistent signalling, reducing
+            manual intervention in growing airport operations.
+          </p>
+          <p class="beyond-tags">Radar · Object detection · Microcontrollers</p>
+        </article>
+
+        <article class="beyond-card beyond-project">
+          <p class="beyond-label">Vibe project / 02</p>
+          <h3>Smart Health Care Device for ICU</h3>
+          <p>
+            An Arduino and Wi-Fi based connected monitoring network that sends
+            ICU health parameters to a remote server for timely, accessible
+            supervision.
+          </p>
+          <p class="beyond-tags">Embedded C · Arduino · IoT · Blynk API</p>
+        </article>
+
+        <a
+          class="beyond-card beyond-honor"
+          href="https://ecc.journalspub.info/index.php/JESET/article/view/1437"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <div class="beyond-honor-art" aria-hidden="true">
+            <img
+              src="images/viewport-last/Analysis%20Of%20EEG%20signals.jpg"
+              alt=""
+              loading="lazy"
+            />
+            <div class="beyond-paper">
+              <span class="beyond-paper-kicker">Research / 06.02</span>
+              <strong>EEG<br />signal</strong>
+              <svg viewBox="0 0 120 34" focusable="false">
+                <path d="M1 18h18l5-9 8 19 8-24 9 23 7-14 6 5h12l6-8 7 15 7-17 7 10h17" />
+              </svg>
+              <span class="beyond-paper-lines"></span>
+              <span class="beyond-paper-caption">Analysis / BCI</span>
+            </div>
+          </div>
+          <div class="beyond-honor-copy">
+            <p class="beyond-label">Honors &amp; publication</p>
+            <h3>Analysis of BrainWave EEG for BCI</h3>
+            <p>International Journal of Embedded and Emerging Technologies · Vol. 6, No. 2</p>
+            <span class="beyond-paper-link">Read the paper <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+
+      <figure class="beyond-sport">
+        <div class="beyond-sport-frame">
+          <video muted loop playsinline preload="none">
+            <source src="videos/Last/7a6b-4c70-42f6-ae7f-bed25a177e33.mp4" type="video/mp4" />
+          </video>
+          <button
+            class="beyond-sport-audio"
+            type="button"
+            aria-label="Turn video sound on"
+            aria-pressed="false"
+          >
+            <span aria-hidden="true">♪</span>
+            <span class="beyond-sport-audio-label">Sound off</span>
+          </button>
+          <p class="beyond-sport-status" role="status" aria-live="polite"></p>
+        </div>
+        <figcaption><span>A break from code</span> sport / movement</figcaption>
+      </figure>
+
+      <blockquote class="beyond-frost">
+        “Woods are lovely, dark and deep, but I have promises to keep, and miles
+        to go before I sleep.”
+        <cite>— Robert Frost</cite>
+      </blockquote>
+
+      <footer class="portfolio-credit">
+        Designed and Developed with <span aria-label="love">❤️</span> by Utkarsh
+        Nimje. All rights reserved ©
+      </footer>
     </section>
 
     <div class="experience-overlay" id="experience-overlay" aria-hidden="true">

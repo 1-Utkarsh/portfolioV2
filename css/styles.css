@@ -1623,6 +1623,13 @@
         }
       }
 
+      @media (orientation: portrait), (max-height: 600px) {
+        .recommendation-quote-mark {
+          font-size: 9px;
+          line-height: 1.25;
+        }
+      }
+
       @media (orientation: landscape) {
         .recommendation-stage {
           grid-column: 1 / -1;
@@ -1637,6 +1644,508 @@
         .recommendation-person {
           width: 100%;
           text-align: center;
+        }
+      }
+
+      .beyond-section {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow: hidden;
+        padding: clamp(28px, 4.5vh, 48px) clamp(24px, 6vw, 96px) 24px;
+        background:
+          radial-gradient(ellipse at 82% 35%, rgb(233 184 108 / 8%), transparent 35%),
+          #050505;
+        color: var(--ink);
+        scroll-snap-align: start;
+      }
+
+      .js .beyond-section .beyond-heading,
+      .js .beyond-section .beyond-card,
+      .js .beyond-section .beyond-sport,
+      .js .beyond-section .beyond-frost {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 700ms ease,
+          transform 700ms cubic-bezier(0.2, 0.72, 0.2, 1);
+      }
+
+      .js .beyond-section.is-visible .beyond-heading,
+      .js .beyond-section.is-visible .beyond-card,
+      .js .beyond-section.is-visible .beyond-sport,
+      .js .beyond-section.is-visible .beyond-frost {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .beyond-heading {
+        position: relative;
+        z-index: 2;
+      }
+
+      .beyond-heading h2 {
+        margin: 8px 0 22px;
+        font-family: var(--serif);
+        font-size: clamp(38px, 5vw, 68px);
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+      }
+
+      .beyond-heading h2 em {
+        color: var(--accent);
+        font-weight: 400;
+      }
+
+      .beyond-grid {
+        display: grid;
+        height: min(82svh, 660px);
+        grid-template-columns: 1.05fr 0.95fr 0.95fr 0.95fr;
+        grid-template-rows: 0.9fr 1.1fr;
+        gap: 12px;
+      }
+
+      .beyond-card,
+      .beyond-sport {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid rgb(245 240 229 / 13%);
+        border-radius: 5px;
+        background: rgb(245 240 229 / 3%);
+      }
+
+      .beyond-card h3 {
+        margin: 8px 0 7px;
+        font-family: var(--serif);
+        font-size: clamp(18px, 1.55vw, 26px);
+        font-weight: 400;
+        line-height: 1.02;
+      }
+
+      .beyond-card p {
+        color: rgb(245 240 229 / 68%);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .beyond-label {
+        color: var(--accent) !important;
+        font-size: 9px !important;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .beyond-about {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(18px, 2vw, 28px);
+        background:
+          linear-gradient(180deg, transparent 20%, rgb(0 0 0 / 72%) 100%),
+          radial-gradient(ellipse at 20% 15%, rgb(233 184 108 / 12%), transparent 48%);
+      }
+
+      .beyond-about > p:not(.beyond-label) {
+        max-width: 430px;
+        color: rgb(245 240 229 / 82%);
+        font-family: "Google Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-size: clamp(15px, 1.18vw, 16px);
+        font-weight: 500;
+        font-variation-settings: "GRAD" 0;
+        line-height: 1.34;
+      }
+
+      .beyond-about > p:not(.beyond-label) + p {
+        margin-top: 8px;
+      }
+
+      .beyond-education {
+        grid-column: 2;
+        grid-row: 1;
+        display: grid;
+        grid-template-columns: 42% 58%;
+      }
+
+      .beyond-education img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.65) contrast(1.08);
+      }
+
+      .beyond-education > div {
+        padding: 17px;
+      }
+
+      .beyond-project {
+        padding: 17px;
+      }
+
+      .beyond-project:nth-of-type(3) {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .beyond-project:nth-of-type(4) {
+        grid-column: 4;
+        grid-row: 1;
+      }
+
+      .beyond-tags {
+        color: var(--accent) !important;
+        font-size: 8px !important;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .beyond-honor {
+        grid-column: 2 / 5;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .beyond-honor-art {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 70% 50%, rgb(31 141 159 / 22%), transparent 58%),
+          #080d12;
+      }
+
+      .beyond-honor-art::after {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgb(5 8 12 / 8%), rgb(5 8 12 / 45%));
+        content: "";
+      }
+
+      .beyond-honor-art > img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.72;
+        filter: saturate(0.78) contrast(1.08);
+        transition: transform 500ms ease;
+      }
+
+      .beyond-honor:hover .beyond-honor-art > img {
+        transform: scale(1.05);
+      }
+
+      .beyond-paper {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        right: 7%;
+        display: flex;
+        width: 47%;
+        height: 76%;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(9px, 1vw, 14px);
+        transform: translateY(-50%) rotate(5deg);
+        border: 1px solid rgb(255 255 255 / 54%);
+        background:
+          linear-gradient(135deg, rgb(255 255 255 / 12%), transparent 36%),
+          #e8e7dc;
+        box-shadow: 0 12px 30px rgb(0 0 0 / 38%);
+        color: #172229;
+        transition: transform 350ms ease;
+      }
+
+      .beyond-honor:hover .beyond-paper {
+        transform: translateY(-50%) rotate(1deg);
+      }
+
+      .beyond-paper-kicker,
+      .beyond-paper-caption {
+        font-size: clamp(5px, 0.48vw, 7px);
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .beyond-paper strong {
+        font-family: var(--serif);
+        font-size: clamp(17px, 2vw, 30px);
+        font-weight: 400;
+        letter-spacing: -0.06em;
+        line-height: 0.8;
+        text-transform: uppercase;
+      }
+
+      .beyond-paper svg {
+        width: 100%;
+        overflow: visible;
+        fill: none;
+        stroke: #176f81;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+      }
+
+      .beyond-paper-lines {
+        height: 15%;
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0 4px,
+          rgb(23 34 41 / 24%) 4px 4.5px
+        );
+      }
+
+      .beyond-paper-caption {
+        color: #176f81;
+      }
+
+      .beyond-honor-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(14px, 1.6vw, 22px);
+      }
+
+      .beyond-honor-copy h3 {
+        font-size: clamp(17px, 1.42vw, 23px);
+      }
+
+      .beyond-paper-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 12px;
+        color: var(--accent);
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .beyond-paper-link span {
+        font-size: 13px;
+        transition: transform 200ms ease;
+      }
+
+      .beyond-honor:hover .beyond-paper-link span {
+        transform: translate(2px, -2px);
+      }
+
+      .beyond-sport {
+        display: grid;
+        width: min(100%, 980px);
+        grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.8fr);
+        align-items: center;
+        gap: clamp(18px, 3vw, 36px);
+        margin: clamp(24px, 4vw, 52px) auto 0;
+        padding: clamp(14px, 2vw, 24px);
+        background:
+          radial-gradient(ellipse at 70% 50%, rgb(233 184 108 / 7%), transparent 58%),
+          rgb(245 240 229 / 3%);
+      }
+
+      .beyond-sport-frame {
+        position: relative;
+        min-width: 0;
+        width: min(100%, 720px);
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
+        border: 1px solid rgb(245 240 229 / 14%);
+        border-radius: 3px;
+        background: #050505;
+      }
+
+      .beyond-sport video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .beyond-sport figcaption {
+        position: static;
+        color: rgb(245 240 229 / 60%);
+        font-size: 10px;
+        line-height: 1.6;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .beyond-sport figcaption span {
+        display: block;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: clamp(22px, 2.4vw, 32px);
+        line-height: 1.05;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .beyond-sport-audio {
+        position: absolute;
+        z-index: 2;
+        right: 10px;
+        bottom: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 11px;
+        border: 1px solid rgb(245 240 229 / 28%);
+        border-radius: 999px;
+        background: rgb(5 5 5 / 76%);
+        color: var(--ink);
+        cursor: pointer;
+        font: 600 9px var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition:
+          border-color 180ms ease,
+          color 180ms ease,
+          background 180ms ease;
+      }
+
+      .beyond-sport-audio:hover,
+      .beyond-sport-audio:focus-visible {
+        border-color: var(--accent);
+        background: rgb(5 5 5 / 92%);
+        color: var(--accent);
+        outline: none;
+      }
+
+      .beyond-sport-audio > span:first-child {
+        font-size: 14px;
+        line-height: 1;
+      }
+
+      .beyond-sport-status {
+        position: absolute;
+        right: 10px;
+        bottom: 46px;
+        left: 10px;
+        margin: 0;
+        padding: 4px 8px;
+        border-radius: 3px;
+        background: rgb(5 5 5 / 72%);
+        color: var(--ink);
+        font-size: 10px;
+        text-align: center;
+        text-shadow: 0 1px 5px #000;
+      }
+
+      .beyond-sport-status:empty {
+        display: none;
+      }
+
+      .beyond-frost {
+        margin: clamp(18px, 3vw, 32px) 0 8px;
+        color: rgb(245 240 229 / 82%);
+        font-family: var(--sans);
+        font-size: 11px;
+        line-height: 1.35;
+        text-align: center;
+        text-wrap: balance;
+      }
+
+      .beyond-frost cite {
+        margin-left: 5px;
+        color: var(--accent);
+        font-family: var(--sans);
+        font-size: 9px;
+        font-style: normal;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .portfolio-credit {
+        max-width: 100%;
+        margin: 22px 0 0;
+        color: rgb(245 240 229 / 52%);
+        font-size: 9px;
+        line-height: 1.5;
+        letter-spacing: 0.04em;
+        text-align: right;
+      }
+
+      @media (max-width: 760px), (orientation: portrait), (max-height: 600px) {
+        .beyond-section {
+          overflow: visible;
+          padding: 28px 18px 20px;
+        }
+
+        .beyond-grid {
+          height: auto;
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          grid-template-rows: auto;
+        }
+
+        .beyond-about,
+        .beyond-education,
+        .beyond-project,
+        .beyond-honor {
+          grid-column: auto;
+          grid-row: auto;
+        }
+
+        .beyond-about {
+          grid-column: 1 / -1;
+          height: auto;
+          min-height: 0;
+          justify-content: flex-start;
+          overflow: visible;
+        }
+
+        .beyond-education,
+        .beyond-project,
+        .beyond-honor {
+          grid-column: auto !important;
+          grid-row: auto !important;
+        }
+
+        .beyond-education,
+        .beyond-honor,
+        .beyond-about {
+          grid-column: 1 / -1 !important;
+        }
+
+        .beyond-project {
+          grid-column: auto !important;
+        }
+
+        .beyond-about > p:not(.beyond-label) {
+          max-width: none;
+          font-size: 12px;
+          line-height: 1.34;
+        }
+
+        .beyond-education,
+        .beyond-honor {
+          grid-column: 1 / -1;
+          min-height: 230px;
+        }
+
+        .beyond-project {
+          min-height: 260px;
+        }
+
+        .beyond-sport {
+          width: 100%;
+          grid-template-columns: 1fr;
+          gap: 14px;
+          margin-top: 20px;
+        }
+
+        .beyond-frost {
+          margin: 18px 0 8px;
+          font-size: 9px;
+          line-height: 1.25;
         }
       }
 

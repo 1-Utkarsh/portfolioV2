@@ -447,3 +447,112 @@
 
       window.requestAnimationFrame(animateRing);
 
+      const beyondSection = document.querySelector("#beyond");
+      const beyondVideo = beyondSection?.querySelector("video");
+      const beyondAudioToggle = beyondSection?.querySelector(".beyond-sport-audio");
+
+      if (beyondSection) {
+        const beyondGrid = beyondSection.querySelector(".beyond-grid");
+        const beyondPlaybackStatus = beyondSection.querySelector(
+          ".beyond-sport-status",
+        );
+        const beyondAudioLabel = beyondAudioToggle?.querySelector(
+          ".beyond-sport-audio-label",
+        );
+        const updateBeyondAudioToggle = () => {
+          if (!beyondVideo || !beyondAudioToggle) return;
+          const soundOn = !beyondVideo.muted;
+          beyondAudioToggle.setAttribute("aria-pressed", String(soundOn));
+          beyondAudioToggle.setAttribute(
+            "aria-label",
+            soundOn ? "Turn video sound off" : "Turn video sound on",
+          );
+          if (beyondAudioLabel) {
+            beyondAudioLabel.textContent = soundOn ? "Sound on" : "Sound off";
+          }
+        };
+        const playBeyondVideo = () => {
+          if (!beyondVideo) return;
+          const playback = beyondVideo.play();
+          if (playback) {
+            playback
+              .then(() => {
+                if (beyondPlaybackStatus) beyondPlaybackStatus.textContent = "";
+              })
+              .catch(() => {
+                if (beyondPlaybackStatus) {
+                  beyondPlaybackStatus.textContent =
+                    "Playback was blocked. Tap the sound control to retry.";
+                }
+              });
+          }
+        };
+
+        beyondAudioToggle?.addEventListener("click", () => {
+          if (!beyondVideo) return;
+          beyondVideo.muted = !beyondVideo.muted;
+          updateBeyondAudioToggle();
+          if (beyondPlaybackStatus) beyondPlaybackStatus.textContent = "";
+          if (beyondVideo.paused) playBeyondVideo();
+        });
+
+        beyondVideo?.addEventListener("error", () => {
+          if (beyondPlaybackStatus) {
+            beyondPlaybackStatus.textContent = "Unable to load the video.";
+          }
+        });
+        beyondVideo?.addEventListener("playing", () => {
+          if (beyondPlaybackStatus) beyondPlaybackStatus.textContent = "";
+        });
+        beyondVideo?.addEventListener("volumechange", updateBeyondAudioToggle);
+
+        const applyBeyondResponsiveLayout = () => {
+          if (!beyondGrid) return;
+          const responsive =
+            window.innerWidth <= 760 ||
+            window.innerHeight >= window.innerWidth ||
+            window.innerHeight <= 600;
+          if (responsive) {
+            beyondGrid.style.setProperty(
+              "grid-template-columns",
+              "repeat(2, minmax(0, 1fr))",
+              "important",
+            );
+            beyondGrid.style.setProperty("grid-template-rows", "auto", "important");
+          } else {
+            beyondGrid.style.removeProperty("grid-template-columns");
+            beyondGrid.style.removeProperty("grid-template-rows");
+          }
+        };
+
+        applyBeyondResponsiveLayout();
+        window.addEventListener("resize", applyBeyondResponsiveLayout);
+
+        const revealBeyond = ([entry]) => {
+          if (entry.isIntersecting) {
+            beyondSection.classList.add("is-visible");
+          }
+        };
+
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(revealBeyond, { threshold: 0.22 }).observe(
+            beyondSection,
+          );
+          if (beyondVideo) {
+            new IntersectionObserver(
+              ([entry]) => {
+                if (entry.isIntersecting) {
+                  playBeyondVideo();
+                } else {
+                  beyondVideo.pause();
+                }
+              },
+              { rootMargin: "200px 0px", threshold: 0.01 },
+            ).observe(beyondVideo);
+          }
+        } else {
+          beyondSection.classList.add("is-visible");
+          playBeyondVideo();
+        }
+      }
+
