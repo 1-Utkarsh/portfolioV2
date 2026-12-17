@@ -1,0 +1,329 @@
+﻿const greeting = "Howdy! Welcome to my portfolio.";
+      const typewriter = document.querySelector("#typewriter");
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (prefersReducedMotion) {
+        document.body.classList.add("is-opening");
+        typewriter.textContent = greeting;
+      } else {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            document.body.classList.add("is-opening");
+          });
+        });
+
+        const type = (index = 0) => {
+          typewriter.textContent = greeting.slice(0, index);
+          if (index < greeting.length) {
+            window.setTimeout(() => type(index + 1), 74);
+          } else {
+            window.setTimeout(erase, 2300);
+          }
+        };
+
+        const erase = (index = greeting.length) => {
+          typewriter.textContent = greeting.slice(0, index);
+          if (index > 0) {
+            window.setTimeout(() => erase(index - 1), 32);
+          } else {
+            window.setTimeout(() => type(), 550);
+          }
+        };
+
+        window.setTimeout(() => type(), 1700);
+      }
+
+      const experienceSection = document.querySelector("#experience");
+      const experienceStage = document.querySelector("#experience-stage");
+      const experienceRing = document.querySelector("#experience-ring");
+      const experienceCards = Array.from(
+        document.querySelectorAll(".experience-card"),
+      );
+      const spinToggle = document.querySelector("#spin-toggle");
+      const experienceOverlay = document.querySelector("#experience-overlay");
+      const experienceClose = document.querySelector("#experience-close");
+      const detailRole = document.querySelector("#detail-role");
+      const detailCompany = document.querySelector("#detail-company");
+      const detailPeriod = document.querySelector("#detail-period");
+      const detailTagline = document.querySelector("#detail-tagline");
+      const detailContent = document.querySelector("#detail-content");
+      const hero = document.querySelector(".hero");
+
+      let ringRotation = 0;
+      let lastFrameTime = 0;
+      let isSectionVisible = false;
+      let isHoverPaused = false;
+      let isFocusPaused = false;
+      let isManuallyPaused = false;
+      let isDragging = false;
+      let isDetailOpen = false;
+      let activePointerId = null;
+      let dragStartX = 0;
+      let dragStartRotation = 0;
+      let dragMoved = false;
+      let suppressClickUntil = 0;
+      let resumeAfter = 0;
+      let previouslyFocusedCard = null;
+
+      const findCardAtPoint = (x, y) => {
+        let nearestCard = null;
+        let nearestDistance = Infinity;
+        let nearestFacing = -Infinity;
+
+        experienceCards.forEach((card, index) => {
+          const facing = Math.cos(
+            ((ringRotation - index * 90) * Math.PI) / 180,
+          );
+
+          const bounds = card.getBoundingClientRect();
+          if (
+            x < bounds.left ||
+            x > bounds.right ||
+            y < bounds.top ||
+            y > bounds.bottom
+          ) {
+            return;
+          }
+
+          const distance =
+            (x - (bounds.left + bounds.width / 2)) ** 2 +
+            (y - (bounds.top + bounds.height / 2)) ** 2;
+          if (
+            facing > nearestFacing ||
+            (facing === nearestFacing && distance < nearestDistance)
+          ) {
+            nearestCard = card;
+            nearestDistance = distance;
+            nearestFacing = facing;
+          }
+        });
+
+        return nearestCard;
+      };
+
+      const renderRing = () => {
+        experienceRing.style.transform = `rotateY(${ringRotation}deg)`;
+      };
+
+      const animateRing = (time) => {
+        const elapsed = lastFrameTime
+          ? Math.min(time - lastFrameTime, 50)
+          : 0;
+        lastFrameTime = time;
+
+        if (
+          !prefersReducedMotion &&
+          isSectionVisible &&
+          !document.hidden &&
+          !isHoverPaused &&
+          !isFocusPaused &&
+          !isManuallyPaused &&
+          !isDragging &&
+          !isDetailOpen &&
+          time >= resumeAfter
+        ) {
+          ringRotation = (ringRotation - elapsed * 0.008) % 360;
+          renderRing();
+        }
+
+        window.requestAnimationFrame(animateRing);
+      };
+
+      const closeDetails = () => {
+        if (!isDetailOpen) return;
+
+        isDetailOpen = false;
+        experienceOverlay.classList.remove("is-open");
+        experienceOverlay.setAttribute("aria-hidden", "true");
+        experienceSection.inert = false;
+        hero.inert = false;
+        document.body.classList.remove("experience-dialog-open");
+
+        if (previouslyFocusedCard) {
+          previouslyFocusedCard.focus({ preventScroll: true });
+        }
+      };
+
+      const openDetails = (card) => {
+        const experienceId = card.dataset.experience;
+        const template = document.querySelector(
+          `#experience-detail-${experienceId}`,
+        );
+        if (!template) return;
+
+        previouslyFocusedCard = card;
+        detailRole.textContent = card.querySelector(".card-role").textContent;
+        detailCompany.textContent =
+          card.querySelector(".card-company").textContent.trim();
+        detailPeriod.textContent =
+          card.querySelector(".card-period").textContent;
+        detailTagline.textContent =
+          card.querySelector(".card-tagline").textContent;
+        detailContent.replaceChildren(template.content.cloneNode(true));
+
+        isDetailOpen = true;
+        document.body.classList.add("experience-dialog-open");
+        experienceOverlay.setAttribute("aria-hidden", "false");
+        experienceOverlay.classList.add("is-open");
+        experienceSection.inert = true;
+        hero.inert = true;
+        window.setTimeout(() => experienceClose.focus(), 0);
+      };
+
+      experienceCards.forEach((card) => {
+        if (!card.querySelector(".biscuit-edge")) {
+          card.insertAdjacentHTML(
+            "beforeend",
+            '<span class="biscuit-edge biscuit-edge-right" aria-hidden="true"></span><span class="biscuit-edge biscuit-edge-left" aria-hidden="true"></span><span class="biscuit-edge biscuit-edge-top" aria-hidden="true"></span><span class="biscuit-edge biscuit-edge-bottom" aria-hidden="true"></span>',
+          );
+        }
+        card.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "mouse") isHoverPaused = true;
+        });
+        card.addEventListener("pointerleave", (event) => {
+          if (event.pointerType === "mouse") isHoverPaused = false;
+        });
+        card.addEventListener("focus", () => {
+          isFocusPaused = true;
+          if (card.matches(":focus-visible")) {
+            ringRotation = experienceCards.indexOf(card) * 90;
+            renderRing();
+          }
+        });
+        card.addEventListener("blur", () => {
+          window.requestAnimationFrame(() => {
+            isFocusPaused = experienceCards.includes(document.activeElement);
+          });
+        });
+        card.addEventListener("click", () => {
+          if (performance.now() < suppressClickUntil) return;
+          openDetails(card);
+        });
+      });
+
+      experienceStage.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || activePointerId !== null) return;
+        isHoverPaused = Boolean(findCardAtPoint(event.clientX, event.clientY));
+      });
+      experienceStage.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") isHoverPaused = false;
+      });
+      experienceStage.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        const cardTarget =
+          event.target instanceof Element
+            ? event.target.closest(".experience-card")
+            : null;
+        if (!cardTarget && !findCardAtPoint(event.clientX, event.clientY)) {
+          return;
+        }
+
+        activePointerId = event.pointerId;
+        dragStartX = event.clientX;
+        dragStartRotation = ringRotation;
+        dragMoved = false;
+        isDragging = true;
+        experienceStage.classList.add("is-dragging");
+      });
+
+      window.addEventListener("pointermove", (event) => {
+        if (event.pointerId !== activePointerId) return;
+
+        const distance = event.clientX - dragStartX;
+        if (Math.abs(distance) > 5) dragMoved = true;
+        if (!dragMoved) return;
+
+        ringRotation = dragStartRotation + distance * 0.45;
+        renderRing();
+      });
+
+      const finishDrag = (event) => {
+        if (event.pointerId !== activePointerId) return;
+
+        if (dragMoved) {
+          suppressClickUntil = performance.now() + 350;
+          resumeAfter = performance.now() + 1100;
+        }
+        activePointerId = null;
+        isDragging = false;
+        experienceStage.classList.remove("is-dragging");
+      };
+
+      window.addEventListener("pointerup", finishDrag);
+      window.addEventListener("pointercancel", finishDrag);
+      experienceStage.addEventListener("click", (event) => {
+        const cardTarget =
+          event.target instanceof Element
+            ? event.target.closest(".experience-card")
+            : null;
+        if (cardTarget || performance.now() < suppressClickUntil) return;
+
+        const card = findCardAtPoint(event.clientX, event.clientY);
+        if (card) openDetails(card);
+      });
+
+      experienceStage.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        const currentCard = event.target.closest(".experience-card");
+        if (!currentCard) return;
+
+        const currentIndex = experienceCards.indexOf(currentCard);
+        const direction = event.key === "ArrowRight" ? -1 : 1;
+        const nextIndex =
+          (currentIndex + direction + experienceCards.length) %
+          experienceCards.length;
+
+        event.preventDefault();
+        ringRotation = nextIndex * 90;
+        renderRing();
+        experienceCards[nextIndex].focus();
+      });
+
+      spinToggle.addEventListener("click", () => {
+        isManuallyPaused = !isManuallyPaused;
+        spinToggle.setAttribute("aria-pressed", String(isManuallyPaused));
+        spinToggle.textContent = isManuallyPaused ? "Resume spin" : "Pause spin";
+      });
+
+      if (prefersReducedMotion) {
+        spinToggle.disabled = true;
+        spinToggle.textContent = "Motion reduced";
+        spinToggle.setAttribute("aria-label", "Carousel motion is disabled");
+        spinToggle.setAttribute("aria-pressed", "true");
+      }
+
+      experienceClose.addEventListener("click", closeDetails);
+      experienceOverlay.addEventListener("click", (event) => {
+        if (event.target === experienceOverlay) closeDetails();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (!isDetailOpen) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeDetails();
+        } else if (event.key === "Tab") {
+          event.preventDefault();
+          experienceClose.focus();
+        }
+      });
+
+      if ("IntersectionObserver" in window) {
+        const experienceObserver = new IntersectionObserver(
+          ([entry]) => {
+            isSectionVisible = entry.isIntersecting;
+            if (isSectionVisible) {
+              experienceSection.classList.add("is-visible");
+            }
+          },
+          { threshold: 0.12 },
+        );
+        experienceObserver.observe(experienceSection);
+      } else {
+        isSectionVisible = true;
+        experienceSection.classList.add("is-visible");
+      }
+
+      window.requestAnimationFrame(animateRing);
+
